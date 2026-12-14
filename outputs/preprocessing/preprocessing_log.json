@@ -1,0 +1,67 @@
+{
+  "seed": 42,
+  "token_policy": "Keep each annotated WIC word field as one token, including multiword spans",
+  "punctuation_policy": "Keep punctuation with its original WIC tag, usually PUNC",
+  "sentence_boundary_policy": "Break at <doc>, <title>, </title>, and word.endswith('።')",
+  "normalization_policy": "Strip outer whitespace, Unicode NFC, \\x93->\", strip \\x91, log \\x97, fold ሐ/ኀ->ሀ, ሠ->ሰ, ዐ->አ, ፀ->ጸ",
+  "counts": {
+    "raw_lines_total": 204821,
+    "raw_blank_lines_skipped": 0,
+    "markup_doc_tags": 1065,
+    "markup_title_open_tags": 1065,
+    "markup_title_close_tags": 1065,
+    "markup_dateline_tags": 1065,
+    "raw_3col_lines": 200545,
+    "raw_2col_lines": 16,
+    "fixed_missing_punc_tag": 1,
+    "dropped_2col_footer_lines": 15,
+    "dropped_empty_word_lines": 31,
+    "dropped_empty_tag_lines": 0,
+    "glued_sentence_end_tokens": 19,
+    "multiword_tokens": 5438,
+    "full_stops_with_non_punc_tags": 5,
+    "nfc_changed": 0,
+    "homophone_folded": 0,
+    "kept_tokens_total": 200515,
+    "kept_sentences_total": 8070,
+    "control_x93_to_quote": 2,
+    "control_x97_logged_untouched": 5,
+    "control_x91_stripped": 1,
+    "test_sentences_repeated_in_train": 10,
+    "test_tokens_in_repeated_sentences": 189
+  },
+  "splits": {
+    "Train": {
+      "Subset": "Train",
+      "articles": 852,
+      "sentences": 6447,
+      "tokens": 160153,
+      "word_types": 29409,
+      "tags": 31
+    },
+    "Validation": {
+      "Subset": "Validation",
+      "articles": 106,
+      "sentences": 771,
+      "tokens": 19151,
+      "word_types": 7112,
+      "tags": 29
+    },
+    "Test": {
+      "Subset": "Test",
+      "articles": 107,
+      "sentences": 852,
+      "tokens": 21211,
+      "word_types": 7514,
+      "tags": 29
+    },
+    "Overall": {
+      "Subset": "Overall",
+      "articles": 1065,
+      "sentences": 8070,
+      "tokens": 200515,
+      "word_types": 33910,
+      "tags": 31
+    }
+  }
+}
