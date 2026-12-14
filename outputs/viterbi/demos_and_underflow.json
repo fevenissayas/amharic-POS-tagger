@@ -1,0 +1,276 @@
+{
+  "complexity": "O(n * |T|^2) time, O(n * |T|) tables + O(|T|^2) temporary space per step",
+  "mini_worked_example": {
+    "words": [
+      "ልጁ",
+      "መጽሐፍ",
+      "አነበበ",
+      "።"
+    ],
+    "tags": [
+      "N",
+      "V",
+      "PUNC"
+    ],
+    "vocab": [
+      "ልጁ",
+      "መጽሐፍ",
+      "አነበበ",
+      "።",
+      "<UNK>"
+    ],
+    "pi": [
+      0.7,
+      0.25,
+      0.05
+    ],
+    "A": [
+      [
+        0.4,
+        0.45,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.7
+      ],
+      [
+        0.6,
+        0.3,
+        0.1
+      ]
+    ],
+    "B": [
+      [
+        0.35,
+        0.4,
+        0.1,
+        0.05,
+        0.1
+      ],
+      [
+        0.1,
+        0.15,
+        0.6,
+        0.05,
+        0.1
+      ],
+      [
+        0.02,
+        0.02,
+        0.02,
+        0.9,
+        0.04
+      ]
+    ],
+    "v_matrix": [
+      [
+        -1.406497,
+        -3.239079,
+        -6.457954,
+        -9.441264
+      ],
+      [
+        -3.688879,
+        -4.102125,
+        -4.548412,
+        -9.441264
+      ],
+      [
+        -6.907755,
+        -7.21564,
+        -8.370823,
+        -5.010447
+      ]
+    ],
+    "bp_matrix": [
+      [
+        null,
+        "N",
+        "N",
+        "V"
+      ],
+      [
+        null,
+        "N",
+        "N",
+        "V"
+      ],
+      [
+        null,
+        "N",
+        "V",
+        "V"
+      ]
+    ],
+    "final_argmax": "PUNC",
+    "backtrack": [
+      "PUNC",
+      "V",
+      "N",
+      "N"
+    ],
+    "predicted_tags": [
+      "N",
+      "N",
+      "V",
+      "PUNC"
+    ],
+    "best_log_prob": -5.010447311766041,
+    "linear_prob": 0.006667920000000001,
+    "matches_hand_trace": true
+  },
+  "underflow_demo": {
+    "single_long_val_sentence": {
+      "sentence_id": 581,
+      "length_tokens": 61,
+      "raw_probability_product": 4.180814005243066e-189,
+      "log_space_score": -433.75807661020053
+    },
+    "compound_long_sentence_underflow": {
+      "synthetic": true,
+      "source_val_ids": [
+        581,
+        611
+      ],
+      "length_tokens": 110,
+      "raw_probability_product": 0.0,
+      "log_space_score": -781.9788863098942
+    }
+  },
+  "three_amharic_sentences": [
+    {
+      "sentence": "ኢትዮጵያ በአፍሪካ ቀንድ ትገኛለች ።",
+      "log_prob": -32.39883082371834,
+      "tokens": [
+        {
+          "word": "ኢትዮጵያ",
+          "tag": "N",
+          "is_unk": false,
+          "mapped_token": "ኢትዮጵያ"
+        },
+        {
+          "word": "በአፍሪካ",
+          "tag": "NP",
+          "is_unk": false,
+          "mapped_token": "በአፍሪካ"
+        },
+        {
+          "word": "ቀንድ",
+          "tag": "N",
+          "is_unk": false,
+          "mapped_token": "ቀንድ"
+        },
+        {
+          "word": "ትገኛለች",
+          "tag": "V",
+          "is_unk": true,
+          "mapped_token": "<UNK_FAMILY_V>"
+        },
+        {
+          "word": "።",
+          "tag": "PUNC",
+          "is_unk": false,
+          "mapped_token": "።"
+        }
+      ]
+    },
+    {
+      "sentence": "ተማሪዎቹ ትምህርት ቤት ሄዱ ።",
+      "log_prob": -29.33108967957079,
+      "tokens": [
+        {
+          "word": "ተማሪዎቹ",
+          "tag": "N",
+          "is_unk": false,
+          "mapped_token": "ተማሪዎቹ"
+        },
+        {
+          "word": "ትምህርት",
+          "tag": "N",
+          "is_unk": false,
+          "mapped_token": "ትምህርት"
+        },
+        {
+          "word": "ቤት",
+          "tag": "N",
+          "is_unk": false,
+          "mapped_token": "ቤት"
+        },
+        {
+          "word": "ሄዱ",
+          "tag": "V",
+          "is_unk": true,
+          "mapped_token": "<UNK_FAMILY_V>"
+        },
+        {
+          "word": "።",
+          "tag": "PUNC",
+          "is_unk": false,
+          "mapped_token": "።"
+        }
+      ]
+    },
+    {
+      "sentence": "ሰውሰራሽ አስተውሎት በዘመናዊው አለም ፈጣን ለውጥ እያመጣ ይገኛል ።",
+      "log_prob": -54.704482768366695,
+      "tokens": [
+        {
+          "word": "ሰውሰራሽ",
+          "tag": "ADJ",
+          "is_unk": true,
+          "mapped_token": "<UNK_FAMILY_ADJ>"
+        },
+        {
+          "word": "አስተውሎት",
+          "tag": "N",
+          "is_unk": true,
+          "mapped_token": "<UNK_FAMILY_N>"
+        },
+        {
+          "word": "በዘመናዊው",
+          "tag": "ADJP",
+          "is_unk": true,
+          "mapped_token": "<UNK_FAMILY_ADJP>"
+        },
+        {
+          "word": "አለም",
+          "tag": "N",
+          "is_unk": false,
+          "mapped_token": "አለም"
+        },
+        {
+          "word": "ፈጣን",
+          "tag": "ADJ",
+          "is_unk": false,
+          "mapped_token": "ፈጣን"
+        },
+        {
+          "word": "ለውጥ",
+          "tag": "N",
+          "is_unk": false,
+          "mapped_token": "ለውጥ"
+        },
+        {
+          "word": "እያመጣ",
+          "tag": "V",
+          "is_unk": true,
+          "mapped_token": "<UNK_FAMILY_V>"
+        },
+        {
+          "word": "ይገኛል",
+          "tag": "V",
+          "is_unk": false,
+          "mapped_token": "ይገኛል"
+        },
+        {
+          "word": "።",
+          "tag": "PUNC",
+          "is_unk": false,
+          "mapped_token": "።"
+        }
+      ]
+    }
+  ]
+}
