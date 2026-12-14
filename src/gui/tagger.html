@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amharic POS Tagger</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url("/fonts/Inter.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("/fonts/JetBrainsMono.woff2") format("woff2");
+      font-weight: 100 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Serif Ethiopic";
+      src: url("/fonts/NotoSerifEthiopic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --bg: #121314;
+      --panel: #1b1c1e;
+      --line: #343537;
+      --ink: #edece8;
+      --muted: #a6a6a9;
+      --sand: #dcb78a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 14px/1.5 Inter, system-ui, sans-serif;
+    }
+    .wrap { width: min(1080px, 90%); margin: auto; }
+    .row { display: flex; align-items: center; gap: 12px; }
+    .between { justify-content: space-between; }
+    svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    header { border-bottom: 1px solid #292a2c; }
+    header .wrap { min-height: 80px; }
+    h1, h2 { margin: 0; font-weight: 600; letter-spacing: -.025em; }
+    h1 { font-size: 21px; }
+    .mark { font-size: 26px; line-height: 1; color: var(--sand); letter-spacing: normal; margin-right: 4px; }
+    .mark span { font-size: 23px; color: var(--ink); vertical-align: 1px; }
+    .model, .counts, .examples, .score, #modelInfo { font-size: 13px; color: var(--muted); }
+    #tagCount { padding-left: 16px; margin-left: 4px; border-left: 1px solid var(--line); }
+    main.wrap { padding: clamp(32px, 6vh, 68px) 0; }
+    h2 { font-size: 18px; }
+    .heading { margin-bottom: 14px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 0;
+    }
+    button:hover, summary:hover { color: var(--ink); }
+    button:focus-visible, summary:focus-visible { outline: 2px solid var(--sand); outline-offset: 4px; }
+    #clear { min-height: 28px; }
+    .editor { padding: 20px 24px; }
+    .editor:has(textarea:focus) { border-color: var(--sand); }
+    textarea {
+      display: block;
+      width: 100%;
+      margin: 0 0 14px;
+      padding: 0;
+      border: 0;
+      outline: none;
+      resize: none;
+      field-sizing: content;
+      min-height: 3.3em;
+      max-height: 36vh;
+      color: var(--ink);
+      background: transparent;
+      caret-color: var(--sand);
+      font: inherit;
+      font-size: clamp(24px, 2.4vw, 29px);
+      font-weight: 400;
+      line-height: 1.65;
+    }
+    :lang(am) { font-family: "Noto Serif Ethiopic", Inter, Kefa, serif; }
+    textarea::placeholder { color: #898a8e; }
+    #presets { gap: 6px; }
+    #presets button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #3b3c3f;
+      background: #242527;
+      color: #c5c5c6;
+    }
+    #presets button:hover { border-color: #757679; }
+    #presets button[aria-pressed="true"] { border-color: #947553; color: var(--sand); background: #342e27; }
+    .primary {
+      background: var(--sand);
+      color: #211b15;
+      font-size: 14px;
+      padding: 11px 18px;
+      gap: 16px;
+      border-radius: 7px;
+    }
+    .primary:hover { background: #e6c59e; color: #211b15; }
+    button:disabled { opacity: .5; cursor: default; }
+    #error { color: var(--sand); }
+    #resultsCard { margin-top: 40px; }
+    .counts { gap: 18px; }
+    .unknown { color: var(--sand); }
+    .unknown::before {
+      content: "";
+      display: inline-block;
+      background: currentColor;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    /* Wrap between word/tag pairs, balancing short rows on narrow screens. */
+    .tokens {
+      text-align: center;
+      text-wrap: balance;
+      padding: 24px 12px;
+      margin: 0;
+      list-style: none;
+    }
+    .tokens li {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: top;
+      margin: 16px clamp(9px, 3vw - 21px, 16px);
+      max-width: calc(100% - 40px);
+    }
+    .word { font-size: clamp(22px, 2.2vw, 24px); line-height: 1.6; overflow-wrap: anywhere; }
+    .word.unknown::before { vertical-align: 4px; }
+    .tokens li::after { content: ""; width: 1px; height: 18px; background: #535457; margin-top: 6px; }
+    .tag {
+      order: 1;
+      font-size: 15px;
+      font-weight: 600;
+      min-width: 42px;
+      padding: 3px 10px;
+      border-radius: 5px;
+      background: #303134;
+      color: #e0e0e1;
+    }
+    details { border-top: 1px solid var(--line); }
+    summary {
+      padding: 17px 24px;
+      cursor: pointer;
+      color: #c4c5c6;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details[open] .chevron { transform: rotate(90deg); }
+    #logScore, td:last-child { font: 400 1em/1.5 "JetBrains Mono", monospace; color: var(--ink); }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+    th, td { border-top: 1px solid var(--line); text-align: left; padding: 10px 14px; }
+    th { font-size: 13px; font-weight: 500; background: #212224; color: var(--muted); }
+    th:first-child, td:first-child { padding-left: 24px; color: var(--muted); }
+    th:last-child, td:last-child { padding-right: 24px; text-align: right; }
+    td:lang(am) { font-size: 20px; }
+    td:nth-child(3) { font-weight: 600; }
+    #modelInfo { border-top: 1px solid var(--line); padding: 16px 24px; margin: 0; }
+
+    @media (max-width: 760px) {
+      header .wrap { min-height: 66px; }
+      h1 { font-size: 18px; }
+      #tagCount { display: none; }
+      .editor { padding: 16px; }
+      .tokens { padding: 12px 6px; }
+      .tokens li { margin: 12px 8px; }
+      summary { padding: 16px; }
+    }
+    @media (max-width: 560px) {
+      .model { display: none; }
+      h2 { font-size: 16px; }
+      .controls { flex-direction: column; align-items: stretch; gap: 20px; }
+      .examples { justify-content: space-between; }
+      #presets { gap: 4px; }
+      #presets button { width: clamp(30px, 8.8vw, 38px); height: 36px; }
+      .counts, .score { font-size: 12px; }
+      .counts { gap: 10px; }
+      #resultsCard { margin-top: 30px; }
+      #resultsCard .heading, summary { flex-wrap: wrap; gap: 6px; }
+      .score b { display: block; text-align: right; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap row between">
+      <h1 class="row"><span class="mark" aria-hidden="true">[<span lang="am">አ</span>]</span> Amharic POS Tagger</h1>
+      <div class="model row">
+        <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true">
+          <path d="m5 5 5 11m4 0 5-11M5 17l5-11m4 0 5 11M5 4h5m4 0h5M5 18h5m4 0h5" stroke-width="1.2"/>
+          <circle cx="3" cy="4" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="21" cy="4" r="2"/>
+          <circle cx="3" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="21" cy="18" r="2"/>
+        </svg>
+        HMM + Viterbi <span id="tagCount"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="tagger">
+      <div class="row between heading">
+        <h2><label for="inputText">Input text</label></h2>
+        <button id="clear" type="button">
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+          Clear
+        </button>
+      </div>
+      <div class="editor panel">
+        <textarea id="inputText" lang="am" rows="2" spellcheck="false" placeholder="የአማርኛ ዓረፍተ ነገር ያስገቡ…" required></textarea>
+        <div class="row between controls">
+          <div class="row examples">Examples <div id="presets" class="row"></div></div>
+          <button type="submit" class="primary" title="Ctrl or ⌘ + Enter">
+            Tag text
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </form>
+
+    <section id="resultsCard" hidden>
+      <div class="row between heading">
+        <h2>Predicted tags</h2>
+        <div class="row counts" role="status">
+          <span id="tokenCount"></span>
+          <span id="unknownCount" class="unknown"></span>
+        </div>
+      </div>
+      <div class="panel">
+        <ol id="chipsBox" class="tokens" aria-label="Words and predicted WIC tags"></ol>
+        <details>
+          <summary class="row between">
+            <span class="row">
+              <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 6 6-6 6"/></svg>
+              Viterbi path
+            </span>
+            <span class="score">Log score <b id="logScore"></b></span>
+          </summary>
+          <div class="scroll">
+            <table aria-label="Viterbi winning path">
+              <thead>
+                <tr><th>#</th><th>Word</th><th>POS tag</th><th>Mapped token</th><th>Previous tag</th><th>Sentence log score</th></tr>
+              </thead>
+              <tbody id="traceBody"></tbody>
+            </table>
+          </div>
+          <p id="modelInfo"></p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("tagger");
+    const input = document.getElementById("inputText");
+    const presets = document.getElementById("presets");
+    const results = document.getElementById("resultsCard");
+    const error = document.getElementById("error");
+
+    function showError(message) {
+      error.textContent = message;
+      error.hidden = false;
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("/api/meta");
+        if (!res.ok) throw new Error();
+        const meta = await res.json();
+        document.getElementById("tagCount").textContent = meta.num_tags + " WIC tags";
+        document.getElementById("modelInfo").textContent =
+          `Saved HMM · ${meta.vocab_size_known.toLocaleString("en")} known words · ${meta.unk_mode} · k = ${meta.k} · α = ${meta.alpha}`;
+
+        meta.demos.forEach((sentence, i) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = i + 1;
+          button.title = sentence;
+          button.setAttribute("aria-label", "Example " + (i + 1));
+          button.onclick = () => {
+            input.value = sentence;
+            inputChanged();
+            button.setAttribute("aria-pressed", "true");
+            tagText();
+          };
+          presets.appendChild(button);
+        });
+        if (!input.value) presets.firstElementChild.click();
+      } catch {
+        showError("Could not load the examples. Check the local server and reload.");
+      }
+    }
+
+    function inputChanged() {
+      results.hidden = true;
+      error.hidden = true;
+      form.querySelector(".primary").disabled = !input.value.trim();
+      for (const button of presets.children) button.setAttribute("aria-pressed", "false");
+    }
+
+    function renderTags(data) {
+      const count = data.tokens.length;
+      document.getElementById("tokenCount").textContent = count + (count === 1 ? " token" : " tokens");
+      document.getElementById("unknownCount").textContent = data.unk_count + " unknown";
+      document.getElementById("logScore").textContent = data.log_prob.toFixed(4);
+      const chips = document.getElementById("chipsBox");
+      const tbody = document.getElementById("traceBody");
+      chips.replaceChildren();
+      tbody.replaceChildren();
+
+      data.tokens.forEach((item, i) => {
+        const token = document.createElement("li");
+        const word = document.createElement("span");
+        word.lang = "am";
+        word.className = "word";
+        word.textContent = item.word;
+        if (item.is_unk) {
+          word.classList.add("unknown");
+          word.title = "Unknown: " + item.mapped_token;
+          token.setAttribute("aria-label", `${item.word}, ${item.tag}, unknown: ${item.mapped_token}`);
+        }
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = item.tag;
+        token.append(word, tag);
+        chips.appendChild(token);
+
+        // Keep the literal <UNK_...> mapping separate from the predicted POS tag.
+        const row = tbody.insertRow();
+        const cells = [i + 1, item.word, item.tag, item.mapped_token, item.backpointer, item.v_score.toFixed(4)];
+        for (const value of cells) row.insertCell().textContent = value;
+        row.cells[1].lang = "am";
+        if (item.is_unk) row.cells[3].className = "unknown";
+        else row.cells[3].lang = "am";
+      });
+      results.hidden = false;
+    }
+
+    async function tagText() {
+      const text = input.value.trim();
+      if (!text) return;
+      error.hidden = true;
+      try {
+        const res = await fetch("/api/tag", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        // A slower response must not replace a more recent sentence.
+        if (input.value.trim() === text) renderTags(data);
+      } catch {
+        if (input.value.trim() === text) showError("Tagging failed. Check the local server and try again.");
+      }
+    }
+
+    input.oninput = inputChanged;
+    input.onkeydown = event => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault();
+        tagText();
+      }
+    };
+    document.getElementById("clear").onclick = () => {
+      input.value = "";
+      inputChanged();
+      input.focus();
+    };
+    form.onsubmit = event => {
+      event.preventDefault();
+      tagText();
+    };
+    init();
+  </script>
+</body>
+</html>
