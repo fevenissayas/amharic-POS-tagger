@@ -1,0 +1,11 @@
+# Python / virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS
+.DS_Store
+
+# Raw datasets (often too large for GitHub; keep download instructions in README)
+data/raw/
