@@ -1,0 +1,102 @@
+{
+  "test_tokens": 21211,
+  "test_sentences": 852,
+  "active_tags_count": 30,
+  "hmm_scores": {
+    "accuracy": 0.8870868888784121,
+    "known_accuracy": 0.9001194743130227,
+    "unknown_accuracy": 0.8382912100201297,
+    "known_tokens": 16740,
+    "unknown_tokens": 4471,
+    "macro_f1_active": 0.6859719515180503,
+    "macro_f1_all31": 0.6638438240497261,
+    "weighted_f1": 0.8864173115374908
+  },
+  "mft_freq1_scores": {
+    "accuracy": 0.8220734524539154,
+    "known_accuracy": 0.9005393743257821,
+    "unknown_accuracy": 0.27742418569824034,
+    "known_tokens": 18540,
+    "unknown_tokens": 2671,
+    "macro_f1_active": 0.5714878457110201,
+    "macro_f1_all31": 0.5530527539138903,
+    "weighted_f1": 0.814985274959561
+  },
+  "mft_k2_scores": {
+    "accuracy": 0.7767667719579463,
+    "known_accuracy": 0.9101553166069295,
+    "unknown_accuracy": 0.2773428763140237,
+    "known_tokens": 16740,
+    "unknown_tokens": 4471,
+    "macro_f1_active": 0.5238233410697644,
+    "macro_f1_all31": 0.5069258139384817,
+    "weighted_f1": 0.7656288007000406
+  },
+  "by_training_frequency": {
+    "unseen": {
+      "tokens": 2671,
+      "hmm_correct": 2192,
+      "mft_correct": 741,
+      "hmm_accuracy": 0.8206664170722576,
+      "mft_accuracy": 0.27742418569824034
+    },
+    "once": {
+      "tokens": 1081,
+      "hmm_correct": 924,
+      "mft_correct": 862,
+      "hmm_accuracy": 0.8547641073080481,
+      "mft_accuracy": 0.7974098057354302
+    },
+    "twice": {
+      "tokens": 719,
+      "hmm_correct": 632,
+      "mft_correct": 598,
+      "hmm_accuracy": 0.8789986091794159,
+      "mft_accuracy": 0.8317107093184979
+    },
+    "three_or_more": {
+      "tokens": 16740,
+      "hmm_correct": 15068,
+      "mft_correct": 15236,
+      "hmm_accuracy": 0.9001194743130227,
+      "mft_accuracy": 0.9101553166069295
+    }
+  },
+  "delta_vs_mft_freq1": {
+    "accuracy_gain": 0.06501343642449675,
+    "macro_f1_active_gain": 0.11448410580703028,
+    "macro_f1_all31_gain": 0.11079107013583578
+  },
+  "top5_confusions": [
+    {
+      "gold_tag": "VP",
+      "predicted_tag": "VREL",
+      "count": 164,
+      "share_of_gold_pct": 10.7
+    },
+    {
+      "gold_tag": "VP",
+      "predicted_tag": "NP",
+      "count": 133,
+      "share_of_gold_pct": 8.68
+    },
+    {
+      "gold_tag": "N",
+      "predicted_tag": "ADJ",
+      "count": 121,
+      "share_of_gold_pct": 1.6
+    },
+    {
+      "gold_tag": "NP",
+      "predicted_tag": "VP",
+      "count": 109,
+      "share_of_gold_pct": 3.13
+    },
+    {
+      "gold_tag": "ADJ",
+      "predicted_tag": "N",
+      "count": 93,
+      "share_of_gold_pct": 10.46
+    }
+  ]
+}
