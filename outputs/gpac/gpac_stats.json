@@ -1,0 +1,245 @@
+{
+  "extraction": {
+    "gpac_file_bytes": 1063098071,
+    "offsets_sampled": 50,
+    "chunk_bytes": 120000,
+    "candidate_segments_scanned": 29921,
+    "clean_dedup_pool_size": 22950,
+    "app_sentences_selected": 500,
+    "manual_sentences_excluded": 25,
+    "seed": 42
+  },
+  "application_tokens": 7799,
+  "unknown_tokens": 3505,
+  "unknown_share_pct": 44.9417,
+  "unknown_bucket_counts": {
+    "<UNK_FAMILY_N>": 1308,
+    "<UNK_FAMILY_NP>": 647,
+    "<UNK_FAMILY_V>": 360,
+    "<UNK_FAMILY_VP>": 326,
+    "<UNK_FAMILY_VREL>": 244,
+    "<UNK_FAMILY_NC>": 141,
+    "<UNK_FAMILY_VN>": 109,
+    "<UNK_PUNC>": 93,
+    "<UNK_FAMILY_NPC>": 51,
+    "<UNK_FAMILY_ADJ>": 37,
+    "<UNK_FAMILY_ADJP>": 35,
+    "<UNK_FAMILY_NUMCR>": 31,
+    "<UNK_FAMILY_PRONP>": 28,
+    "<UNK_FAMILY_VPC>": 26,
+    "<UNK_FAMILY_PRON>": 23,
+    "<UNK_FAMILY_NUMP>": 19,
+    "<UNK_FAMILY_ADJC>": 7,
+    "<UNK_FAMILY_VC>": 5,
+    "<UNK_FAMILY_PRONC>": 3,
+    "<UNK_FAMILY_NUMOR>": 3,
+    "<UNK_FAMILY_ADV>": 3,
+    "<UNK_FAMILY_NUMC>": 2,
+    "<UNK_FAMILY_PREP>": 2,
+    "<UNK_FAMILY_AUX>": 1,
+    "<UNK_FAMILY_CONJ>": 1
+  },
+  "top_unknown_gpac_words": [
+    {
+      "word": "?",
+      "count": 35
+    },
+    {
+      "word": "(",
+      "count": 28
+    },
+    {
+      "word": ")",
+      "count": 27
+    },
+    {
+      "word": "አ",
+      "count": 13
+    },
+    {
+      "word": "ብዬ",
+      "count": 7
+    },
+    {
+      "word": "ም",
+      "count": 7
+    },
+    {
+      "word": "እኔ",
+      "count": 6
+    },
+    {
+      "word": "እንዲህ",
+      "count": 5
+    },
+    {
+      "word": "አገራት",
+      "count": 5
+    },
+    {
+      "word": "ሺህ",
+      "count": 5
+    },
+    {
+      "word": "ጥሩ",
+      "count": 5
+    },
+    {
+      "word": "እንግዲህ",
+      "count": 5
+    },
+    {
+      "word": "ስርአት",
+      "count": 5
+    },
+    {
+      "word": "እኮ",
+      "count": 4
+    },
+    {
+      "word": "አንቀጽ",
+      "count": 4
+    },
+    {
+      "word": "ችሎታ",
+      "count": 4
+    },
+    {
+      "word": "ይሄ",
+      "count": 4
+    },
+    {
+      "word": "ታዲያ",
+      "count": 4
+    },
+    {
+      "word": "ክርስቲያን",
+      "count": 4
+    },
+    {
+      "word": "እ",
+      "count": 4
+    }
+  ],
+  "sample_unknown_predictions": [
+    {
+      "sentence_id": "1",
+      "word": "ዳይመንዱ",
+      "unk_bucket": "<UNK_FAMILY_N>",
+      "predicted_tag": "N"
+    },
+    {
+      "sentence_id": "1",
+      "word": "ከትልቁ",
+      "unk_bucket": "<UNK_FAMILY_NP>",
+      "predicted_tag": "NP"
+    },
+    {
+      "sentence_id": "1",
+      "word": "አንጀቷ",
+      "unk_bucket": "<UNK_FAMILY_N>",
+      "predicted_tag": "N"
+    },
+    {
+      "sentence_id": "1",
+      "word": "ባይወጣ",
+      "unk_bucket": "<UNK_FAMILY_VP>",
+      "predicted_tag": "VP"
+    },
+    {
+      "sentence_id": "1",
+      "word": "ኖሮ",
+      "unk_bucket": "<UNK_FAMILY_N>",
+      "predicted_tag": "N"
+    },
+    {
+      "sentence_id": "1",
+      "word": "ለሙሉ",
+      "unk_bucket": "<UNK_FAMILY_ADJP>",
+      "predicted_tag": "ADJP"
+    },
+    {
+      "sentence_id": "1",
+      "word": "መፈጨት",
+      "unk_bucket": "<UNK_FAMILY_VN>",
+      "predicted_tag": "VN"
+    },
+    {
+      "sentence_id": "1",
+      "word": "ስርአቷን",
+      "unk_bucket": "<UNK_FAMILY_N>",
+      "predicted_tag": "N"
+    },
+    {
+      "sentence_id": "1",
+      "word": "ያበላሸው",
+      "unk_bucket": "<UNK_FAMILY_VREL>",
+      "predicted_tag": "VREL"
+    },
+    {
+      "sentence_id": "1",
+      "word": "ሲገልጹ",
+      "unk_bucket": "<UNK_FAMILY_VP>",
+      "predicted_tag": "VP"
+    },
+    {
+      "sentence_id": "1",
+      "word": "278",
+      "unk_bucket": "<UNK_FAMILY_NUMCR>",
+      "predicted_tag": "NUMCR"
+    },
+    {
+      "sentence_id": "1",
+      "word": "000",
+      "unk_bucket": "<UNK_FAMILY_NUMCR>",
+      "predicted_tag": "NUMCR"
+    },
+    {
+      "sentence_id": "1",
+      "word": "የሚያወጣ",
+      "unk_bucket": "<UNK_FAMILY_VREL>",
+      "predicted_tag": "VREL"
+    },
+    {
+      "sentence_id": "1",
+      "word": "ዳይመንድ",
+      "unk_bucket": "<UNK_FAMILY_N>",
+      "predicted_tag": "N"
+    },
+    {
+      "sentence_id": "1",
+      "word": "በመስረቅ",
+      "unk_bucket": "<UNK_FAMILY_NP>",
+      "predicted_tag": "NP"
+    }
+  ],
+  "predicted_tag_distribution": {
+    "N": 2603,
+    "NP": 1115,
+    "PUNC": 764,
+    "V": 582,
+    "VP": 535,
+    "VREL": 401,
+    "PREP": 293,
+    "ADJ": 230,
+    "VN": 182,
+    "AUX": 174,
+    "NUMCR": 151,
+    "NC": 151,
+    "PRON": 131,
+    "PRONP": 89,
+    "CONJ": 87,
+    "ADJP": 68,
+    "ADV": 67,
+    "NPC": 61,
+    "NUMP": 51,
+    "VPC": 31,
+    "ADJC": 7,
+    "PRONC": 6,
+    "UNC": 6,
+    "NUMOR": 6,
+    "VC": 5,
+    "NUMC": 2,
+    "NUMPC": 1
+  }
+}

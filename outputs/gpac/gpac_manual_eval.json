@@ -1,0 +1,320 @@
+{
+  "manual_sentences": 25,
+  "manual_tokens": 421,
+  "correct_tokens": 352,
+  "known_tokens": 248,
+  "unknown_tokens": 173,
+  "active_tags_count": 26,
+  "accuracy": 0.836104513064133,
+  "known_accuracy": 0.907258064516129,
+  "unknown_accuracy": 0.7341040462427746,
+  "unknown_share_pct": 41.09,
+  "macro_f1_active": 0.6695183333517084,
+  "agreement": {
+    "annotators_checked": 2,
+    "raw_agreement": 0.9809976247030879,
+    "cohens_kappa": 0.9781573861499151
+  },
+  "mismatches_sample": [
+    {
+      "sentence_id": 1,
+      "position": 1,
+      "sentence": "አለች ነገሩን እንዳልሰማችው ላይሆን ፤ ሰምታ እንደናቀችው በሚያሳይ የእልህኝነት ድምጽ ።",
+      "word": "አለች",
+      "gold": "V",
+      "pred": "NP",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_V>"
+    },
+    {
+      "sentence_id": 1,
+      "position": 4,
+      "sentence": "አለች ነገሩን እንዳልሰማችው ላይሆን ፤ ሰምታ እንደናቀችው በሚያሳይ የእልህኝነት ድምጽ ።",
+      "word": "ላይሆን",
+      "gold": "VP",
+      "pred": "V",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_VP>"
+    },
+    {
+      "sentence_id": 1,
+      "position": 6,
+      "sentence": "አለች ነገሩን እንዳልሰማችው ላይሆን ፤ ሰምታ እንደናቀችው በሚያሳይ የእልህኝነት ድምጽ ።",
+      "word": "ሰምታ",
+      "gold": "V",
+      "pred": "N",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_N>"
+    },
+    {
+      "sentence_id": 1,
+      "position": 8,
+      "sentence": "አለች ነገሩን እንዳልሰማችው ላይሆን ፤ ሰምታ እንደናቀችው በሚያሳይ የእልህኝነት ድምጽ ።",
+      "word": "በሚያሳይ",
+      "gold": "VREL",
+      "pred": "VP",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_VP>"
+    },
+    {
+      "sentence_id": 2,
+      "position": 2,
+      "sentence": "እንደ ለቅሶና ሰርግ ያሉ ክስተቶች ካልተፈጠሩ ቤተሰቦቿ የመገናኘት ፍላጐት የላቸውም ።",
+      "word": "ለቅሶና",
+      "gold": "NC",
+      "pred": "NPC",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_NPC>"
+    },
+    {
+      "sentence_id": 2,
+      "position": 10,
+      "sentence": "እንደ ለቅሶና ሰርግ ያሉ ክስተቶች ካልተፈጠሩ ቤተሰቦቿ የመገናኘት ፍላጐት የላቸውም ።",
+      "word": "የላቸውም",
+      "gold": "V",
+      "pred": "NP",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_NPC>"
+    },
+    {
+      "sentence_id": 3,
+      "position": 2,
+      "sentence": "ከዚህ የምንረዳው ሰላት ከነ ሙሉ ስርአቷና ውበቷ ካለተሰገደች ሙሉ የሰላትን ዋጋ አታስገኝም ።",
+      "word": "የምንረዳው",
+      "gold": "VREL",
+      "pred": "NP",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_NP>"
+    },
+    {
+      "sentence_id": 3,
+      "position": 4,
+      "sentence": "ከዚህ የምንረዳው ሰላት ከነ ሙሉ ስርአቷና ውበቷ ካለተሰገደች ሙሉ የሰላትን ዋጋ አታስገኝም ።",
+      "word": "ከነ",
+      "gold": "PREP",
+      "pred": "N",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_N>"
+    },
+    {
+      "sentence_id": 3,
+      "position": 8,
+      "sentence": "ከዚህ የምንረዳው ሰላት ከነ ሙሉ ስርአቷና ውበቷ ካለተሰገደች ሙሉ የሰላትን ዋጋ አታስገኝም ።",
+      "word": "ካለተሰገደች",
+      "gold": "VP",
+      "pred": "N",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_N>"
+    },
+    {
+      "sentence_id": 3,
+      "position": 10,
+      "sentence": "ከዚህ የምንረዳው ሰላት ከነ ሙሉ ስርአቷና ውበቷ ካለተሰገደች ሙሉ የሰላትን ዋጋ አታስገኝም ።",
+      "word": "የሰላትን",
+      "gold": "NP",
+      "pred": "VREL",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_VREL>"
+    },
+    {
+      "sentence_id": 3,
+      "position": 12,
+      "sentence": "ከዚህ የምንረዳው ሰላት ከነ ሙሉ ስርአቷና ውበቷ ካለተሰገደች ሙሉ የሰላትን ዋጋ አታስገኝም ።",
+      "word": "አታስገኝም",
+      "gold": "V",
+      "pred": "N",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_NC>"
+    },
+    {
+      "sentence_id": 4,
+      "position": 3,
+      "sentence": "ለውጥ ማለት ደግሞ ነባር ህጎችንና ልማዶችን መቃወም እና በአዳዲስ ህጎችና ልማዶች እንዲተኩ መጣር ማለት ነው ።",
+      "word": "ደግሞ",
+      "gold": "ADV",
+      "pred": "CONJ",
+      "is_unk": false,
+      "mapped_token": "ደግሞ"
+    },
+    {
+      "sentence_id": 4,
+      "position": 13,
+      "sentence": "ለውጥ ማለት ደግሞ ነባር ህጎችንና ልማዶችን መቃወም እና በአዳዲስ ህጎችና ልማዶች እንዲተኩ መጣር ማለት ነው ።",
+      "word": "መጣር",
+      "gold": "VN",
+      "pred": "N",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_N>"
+    },
+    {
+      "sentence_id": 5,
+      "position": 3,
+      "sentence": "ይህን ያህል ማዘኔ የጤና ነው ?",
+      "word": "ማዘኔ",
+      "gold": "VN",
+      "pred": "N",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_N>"
+    },
+    {
+      "sentence_id": 6,
+      "position": 1,
+      "sentence": "ባለፉት ጊዜያት ወጣቶችን ከጥፋታቸው የመመለስ ፣ የተሃድሶ ትምህርት ከወሰዱም በኋላ ወደየቀያቸው ሲመለሱ ምክርና ተግሳጽ በመስጠት እንዲሁም ወጣቶቹ የየአካባቢያቸውን ሰላም በ ላፊነት ስሜት እንዲጠብቁ አድርጓል ።",
+      "word": "ባለፉት",
+      "gold": "VP",
+      "pred": "NP",
+      "is_unk": false,
+      "mapped_token": "ባለፉት"
+    },
+    {
+      "sentence_id": 6,
+      "position": 9,
+      "sentence": "ባለፉት ጊዜያት ወጣቶችን ከጥፋታቸው የመመለስ ፣ የተሃድሶ ትምህርት ከወሰዱም በኋላ ወደየቀያቸው ሲመለሱ ምክርና ተግሳጽ በመስጠት እንዲሁም ወጣቶቹ የየአካባቢያቸውን ሰላም በ ላፊነት ስሜት እንዲጠብቁ አድርጓል ።",
+      "word": "ከወሰዱም",
+      "gold": "VPC",
+      "pred": "VP",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_VP>"
+    },
+    {
+      "sentence_id": 6,
+      "position": 11,
+      "sentence": "ባለፉት ጊዜያት ወጣቶችን ከጥፋታቸው የመመለስ ፣ የተሃድሶ ትምህርት ከወሰዱም በኋላ ወደየቀያቸው ሲመለሱ ምክርና ተግሳጽ በመስጠት እንዲሁም ወጣቶቹ የየአካባቢያቸውን ሰላም በ ላፊነት ስሜት እንዲጠብቁ አድርጓል ።",
+      "word": "ወደየቀያቸው",
+      "gold": "NP",
+      "pred": "VP",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_VP>"
+    },
+    {
+      "sentence_id": 7,
+      "position": 4,
+      "sentence": "ሁሉንም ነገር ማወቅ ባይቻልም እንደሁኔታው የተሻለና አነስ ያለ የሚያውቅ አለ ።",
+      "word": "ባይቻልም",
+      "gold": "VPC",
+      "pred": "VP",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_VP>"
+    },
+    {
+      "sentence_id": 7,
+      "position": 5,
+      "sentence": "ሁሉንም ነገር ማወቅ ባይቻልም እንደሁኔታው የተሻለና አነስ ያለ የሚያውቅ አለ ።",
+      "word": "እንደሁኔታው",
+      "gold": "NP",
+      "pred": "VP",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_VP>"
+    },
+    {
+      "sentence_id": 7,
+      "position": 7,
+      "sentence": "ሁሉንም ነገር ማወቅ ባይቻልም እንደሁኔታው የተሻለና አነስ ያለ የሚያውቅ አለ ።",
+      "word": "አነስ",
+      "gold": "ADV",
+      "pred": "N",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_N>"
+    },
+    {
+      "sentence_id": 7,
+      "position": 8,
+      "sentence": "ሁሉንም ነገር ማወቅ ባይቻልም እንደሁኔታው የተሻለና አነስ ያለ የሚያውቅ አለ ።",
+      "word": "ያለ",
+      "gold": "VREL",
+      "pred": "PREP",
+      "is_unk": false,
+      "mapped_token": "ያለ"
+    },
+    {
+      "sentence_id": 7,
+      "position": 10,
+      "sentence": "ሁሉንም ነገር ማወቅ ባይቻልም እንደሁኔታው የተሻለና አነስ ያለ የሚያውቅ አለ ።",
+      "word": "አለ",
+      "gold": "V",
+      "pred": "AUX",
+      "is_unk": false,
+      "mapped_token": "አለ"
+    },
+    {
+      "sentence_id": 8,
+      "position": 1,
+      "sentence": "በአሁኑ ወቅት ያለው ሁኔታ ቀደም ሲል ባስቀመጥነው እቅዳችን ላይ ከፍተኛ ለውጥ ነው ያመጣው ።",
+      "word": "በአሁኑ",
+      "gold": "ADJP",
+      "pred": "NP",
+      "is_unk": false,
+      "mapped_token": "በአሁኑ"
+    },
+    {
+      "sentence_id": 8,
+      "position": 5,
+      "sentence": "በአሁኑ ወቅት ያለው ሁኔታ ቀደም ሲል ባስቀመጥነው እቅዳችን ላይ ከፍተኛ ለውጥ ነው ያመጣው ።",
+      "word": "ቀደም",
+      "gold": "ADV",
+      "pred": "V",
+      "is_unk": false,
+      "mapped_token": "ቀደም"
+    },
+    {
+      "sentence_id": 8,
+      "position": 13,
+      "sentence": "በአሁኑ ወቅት ያለው ሁኔታ ቀደም ሲል ባስቀመጥነው እቅዳችን ላይ ከፍተኛ ለውጥ ነው ያመጣው ።",
+      "word": "ያመጣው",
+      "gold": "VREL",
+      "pred": "V",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_VREL>"
+    },
+    {
+      "sentence_id": 9,
+      "position": 2,
+      "sentence": "ለአብነት ያህልም በአሁኑ ሰአት በአገሪቱ ያለው ብቸኛ የካንሰር ማእከል 6 000 ታካሚዎችን በመከታተል ላይ ያለ ሲሆን ፣ ታካሚዎች የህክምና አገልግሎቱን ለማግኘት ስድስት ወራት ያህል መጠበቅ ይኖርባቸዋል ።",
+      "word": "ያህልም",
+      "gold": "UNC",
+      "pred": "VC",
+      "is_unk": true,
+      "mapped_token": "<UNK_FAMILY_VC>"
+    },
+    {
+      "sentence_id": 9,
+      "position": 3,
+      "sentence": "ለአብነት ያህልም በአሁኑ ሰአት በአገሪቱ ያለው ብቸኛ የካንሰር ማእከል 6 000 ታካሚዎችን በመከታተል ላይ ያለ ሲሆን ፣ ታካሚዎች የህክምና አገልግሎቱን ለማግኘት ስድስት ወራት ያህል መጠበቅ ይኖርባቸዋል ።",
+      "word": "በአሁኑ",
+      "gold": "ADJP",
+      "pred": "NP",
+      "is_unk": false,
+      "mapped_token": "በአሁኑ"
+    },
+    {
+      "sentence_id": 9,
+      "position": 16,
+      "sentence": "ለአብነት ያህልም በአሁኑ ሰአት በአገሪቱ ያለው ብቸኛ የካንሰር ማእከል 6 000 ታካሚዎችን በመከታተል ላይ ያለ ሲሆን ፣ ታካሚዎች የህክምና አገልግሎቱን ለማግኘት ስድስት ወራት ያህል መጠበቅ ይኖርባቸዋል ።",
+      "word": "ሲሆን",
+      "gold": "VP",
+      "pred": "AUX",
+      "is_unk": false,
+      "mapped_token": "ሲሆን"
+    },
+    {
+      "sentence_id": 9,
+      "position": 21,
+      "sentence": "ለአብነት ያህልም በአሁኑ ሰአት በአገሪቱ ያለው ብቸኛ የካንሰር ማእከል 6 000 ታካሚዎችን በመከታተል ላይ ያለ ሲሆን ፣ ታካሚዎች የህክምና አገልግሎቱን ለማግኘት ስድስት ወራት ያህል መጠበቅ ይኖርባቸዋል ።",
+      "word": "ለማግኘት",
+      "gold": "NP",
+      "pred": "VP",
+      "is_unk": false,
+      "mapped_token": "ለማግኘት"
+    },
+    {
+      "sentence_id": 9,
+      "position": 24,
+      "sentence": "ለአብነት ያህልም በአሁኑ ሰአት በአገሪቱ ያለው ብቸኛ የካንሰር ማእከል 6 000 ታካሚዎችን በመከታተል ላይ ያለ ሲሆን ፣ ታካሚዎች የህክምና አገልግሎቱን ለማግኘት ስድስት ወራት ያህል መጠበቅ ይኖርባቸዋል ።",
+      "word": "ያህል",
+      "gold": "UNC",
+      "pred": "V",
+      "is_unk": false,
+      "mapped_token": "ያህል"
+    }
+  ]
+}
